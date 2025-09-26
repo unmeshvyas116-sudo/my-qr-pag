@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Message</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            margin: 0;
+            text-align: center;
+        }
+        #password-form-container {
+            padding: 2em;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+        #secret-content {
+            display: none; /* This is the key line that hides the content initially */
+            padding: 2em;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 90%;
+            text-align: left;
+        }
+        input[type="password"] {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: calc(100% - 22px);
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #error-message {
+            color: red;
+            margin-top: 15px;
+            display: none;
+            font-weight: bold;
+        }
+        /* Style for the revealed content */
+        .revealed-content {
+            font-size: 1.1em;
+            color: #333;
+            /* Added for the typing effect */
+            white-space: pre-wrap; /* Keeps line breaks and spaces from the source text */
+            overflow: hidden; /* Ensures the text is hidden until typed */
+            border-right: .15em solid orange; /* The blinking cursor */
+            padding-right: 5px; /* Space for the cursor */
+            animation: 
+                blink-caret .75s step-end infinite;
+            min-height: 1.5em; /* Ensure some height even when empty */
+        }
+        /* Cursor blinking animation */
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: orange }
+        }
+        
+        #message-heading {
+            color: #007BFF;
+            margin-bottom: 1em;
+        }
+        
+        .image-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .image-container img {
+            max-width: 100%; 
+            height: auto; 
+            border-radius: 5px; 
+            margin-bottom: 10px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div id="password-form-container">
+        <h2>Enter the Magic Word to See Your Message</h2>
+        <form id="password-form">
+            <input type="password" id="password-input" placeholder="Enter Password" required>
+            <button type="submit">Unlock</button>
+            <p id="error-message">Incorrect password. Please try again.</p>
+        </form>
+    </div>
+
+    <div id="secret-content">
+        <h1 id="message-heading">A Special Message Just For You!</h1>
+        <div id="typing-text" class="revealed-content">
+            </div>
+        
+        <div class="image-container">
+            <p>
+                <img src="your-star-map-image.png" alt="Star Map">
+            </p>
+          
+        </div>
+    </div>
+
+    <script>
+        // --- ANIMATION SCRIPT ---
+        const textToType = `Happiest Birthday to uh my Man🥹🎂🥳♥️
+
+May universe bless uh n all ur's manifestation comes true soon in reality 🪬🤞🏻! What to say?! Uh know everything sarva bolun zala Ahe . Still I wanted to gift uh such a hidden surprise gift that only uh can read this ..Abhii..I trust uh so much that' s why still am wid uh today n always will!🥹Thank you so much for everything, for trusting me , for loving n caring too🥹♥️. Mum I wanna see uh at very high n wanna claps for ur achivement n success.. I see all ur's struggle . Uh dealing wid lots of things but uh hides. But, am ur's so I get everything about uh. Uh doing ur best my man uh don't need to be worried. I've much faith that everything will fine soon.. am always wid uh in every situation no matter what!! Uh always says luv uh but I didn't said  am  always scared to replying uh the same don't know why.. abhiiness but aap samjo na I never says that but majhya behaviour madhe tula distatch na . I always want uh , need uh forever wid me . Cz I got such a right person in this wrong genration. Uh are my main . Pappa nantr tuch ahe mala . Tu n mumma matters me I don't care about others for me ur both r my choti si duniyaa . Ik tula jasta big para read karyala nahi hoth but mala avadtana asa express karyala . Tu samor asla ki mi asa hi blank ch hote my mind doesn't support me when am wid uh love uh so much Abhii saying uh this for the 1st time also idk mala itka confidence kuthun aala ahe but still daring. It's ok tu tasa hi boltoch I've never ever said. (little bite scared) 😋. Some girls tyana already successfull man bhetat tyani tyancha partner cha kahich struggle nasto baghitla but I feel so lucky that mi tujhya struggle pasun tujhya sobat ahe mala tujhe pratek ups n down baghyala milale these days r actually meant for something, or for some reason. Mala mahit ahe apla sarva changala honar mhanun aaj sudha apan toghether 🧿🧿i believe in our destiny. Uh don't worry abhi sarva thik hoil lavkarch tujha struggle pn lavkar sample . Maybe he last days astil aplya bad days che pn hya phase ne aplyala khup kahi shikavala kadachit he sarva ghadaychach hota . Tu fakat career kade laksha de mi tar ahech tujha n aplaya gharcha baghyala . Bohot hua par mujhe aur bolna tha but...jaude overview tar bole ahe mi . Abhi i always prays that all ur's struggle n bad days ends soon mistake kona kadun nahi hoth sarvana kadun hotat but evda pn nahi konala tras dyacha mala nahi tula asa baghvat🥹but it's ok good days r waiting for us aplyala ajun khup kahi achieve karyacha ahe we both r enough for each other apan lavkarch changle days aanu.mg apla sarva debt clear zalana apla sarva gharat aala na mg apan masta firaycha fakata out off trips n all n paise pn save karyche fakat paise waste nahi karyche. n he days kadhich nahi visaryche . Kadhi kadhi apla acc -- madhe pn jata mahit na .. so mhanun..n tujhe paise pn mich save karnar cz ik tu Kay karnar . Tu aplya mummy la pn khota bolun Kay tari karnar apla sarva finance mich baghnar mi Tula nahi sanghnar but, we will make same one decision for everything! As aple thinking pn eventually khup same ahetch n as I said uh apli numerology pn khup strong ahe mi Tula explain karel hya madhe khup ajun lengthy hoil..chal bye my lil bby am stopping her ! Take care tasa tar mi ahech but still n jasta drink smoke nahi karyacha ha samjala na ! Still then aplya gharchaynchi pn kalji ghe . Once again happy birthday to my chotasa bby happy 26 to uhh🥳🥳♥️love uh infinity 🥹♾️`;
+        
+        let i = 0;
+        const speed = 25; // Speed in milliseconds (lower is faster)
+        const typingElement = document.getElementById('typing-text');
+        const originalContent = document.querySelector('.image-container');
+
+        function typeWriter() {
+            if (i < textToType.length) {
+                // Append the next character. Use innerHTML to respect line breaks from the backticks.
+                typingElement.innerHTML += textToType.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            } else {
+                // When done typing, remove the blinking cursor effect
+                typingElement.style.borderRight = 'none';
+                // You can add a final reveal for the other content here if needed
+                originalContent.style.display = 'block'; 
+            }
+        }
+
+        // --- PASSWORD LOGIC SCRIPT ---
+        document.getElementById('password-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // NOTE: **CHANGE THIS TO YOUR DESIRED PASSWORD**
+            const correctPassword = "mana1928"; 
+            const enteredPassword = document.getElementById('password-input').value.trim();
+            const errorMessage = document.getElementById('error-message');
+
+            if (enteredPassword === correctPassword) {
+                // Hide the password form
+                document.getElementById('password-form-container').style.display = 'none';
+                
+                // Show the secret content container
+                document.getElementById('secret-content').style.display = 'block';
+                
+                // Start the typing animation
+                typeWriter();
+
+            } else {
+                // Show the error message
+                errorMessage.style.display = 'block';
+                // Optional: Clear the input field
+                document.getElementById('password-input').value = '';
+            }
+        });
+        
+        // Initially hide the image content so it can be revealed after the typing animation
+        document.querySelector = 'none';
+
+    </script>
+
+</body>
+</html>
